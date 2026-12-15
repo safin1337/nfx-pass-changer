@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFX Sign-In</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="header-icon" aria-hidden="true"></span>
+      <h1>Fresh Netflix sign-in</h1>
+      <p id="start-description">Signs Netflix out in this Chrome profile and opens a new tab.</p>
+    </header>
+    <form id="signin">
+      <fieldset>
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="off" spellcheck="false" aria-describedby="paste-hint">
+        <label for="password">Current password</label>
+        <input id="password" type="password" required autocomplete="off" aria-describedby="paste-hint">
+        <p id="paste-hint" role="status">You can paste both spreadsheet cells into either field.</p>
+        <div class="session-options">
+          <label class="session-option" for="clear-cookies">
+            <span>
+              <span id="session-label">Clear Netflix cookies</span>
+              <span id="session-hint">Uses Netflix sign-out when off.</span>
+            </span>
+            <input class="switch" id="clear-cookies" type="checkbox" role="switch" aria-labelledby="session-label" aria-describedby="session-hint" checked>
+          </label>
+          <label class="session-option" for="only-login">
+            <span>Only login</span>
+            <input class="switch" id="only-login" type="checkbox" role="switch" checked>
+          </label>
+          <fieldset id="password-mode" hidden>
+            <legend>New password</legend>
+            <div class="mode-options">
+              <label><input type="radio" name="mode" value="generate" checked>Generate</label>
+              <label><input type="radio" name="mode" value="manual">Enter manually</label>
+            </div>
+          </fieldset>
+          <label class="session-option" for="sign-out-devices">
+            <span>Sign out of all devices</span>
+            <input class="switch" id="sign-out-devices" type="checkbox" role="switch" checked disabled>
+          </label>
+        </div>
+        <button id="start" type="submit">Start fresh sign-in</button>
+      </fieldset>
+    </form>
+    <section id="progress" hidden aria-label="Sign-in progress">
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button id="open-tab" type="button" hidden>Open Netflix tab</button>
+        <button id="cancel" type="button" hidden>Cancel</button>
+      </div>
+    </section>
+    <section id="result" hidden aria-label="Password change result">
+      <label for="result-email">Email</label>
+      <div class="copy-row">
+        <input id="result-email" readonly>
+        <button type="button" data-copy="email" aria-label="Copy email">Copy</button>
+      </div>
+      <label id="password-result-label" for="result-password">New password</label>
+      <div class="copy-row">
+        <input id="result-password" readonly>
+        <button type="button" data-copy="password" aria-label="Copy password">Copy</button>
+      </div>
+      <p class="result-hint">Copy these details before closing this window.</p>
+      <div class="actions">
+        <button id="dismiss-result" type="button">Done</button>
+      </div>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
