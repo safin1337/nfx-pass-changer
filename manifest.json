@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NFX Sign-In",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Start a fresh Netflix session and optionally change your password with manual entry or a generated password.",
   "permissions": ["storage", "alarms"],
   "background": { "service_worker": "background.js" },

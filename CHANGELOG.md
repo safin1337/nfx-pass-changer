@@ -4,6 +4,12 @@ Record each completed change under **Unreleased**. When a release is requested, 
 
 ## Unreleased
 
+## 0.3.2 - 2026-12-16
+
+### Added
+
+- Added a © cyanide1337 footer with GitHub and LinkedIn profile links in the popup and run window.
+
 ## 0.3.1 - 2026-12-16
 
 ### Changed
