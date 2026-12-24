@@ -121,7 +121,13 @@ input + label { margin-block-start: 0.625rem; }
 .result-hint,
 #copy-status { font-size: 0.9375rem; }
 
-#paste-hint { margin-block-start: 0.625rem; }
+.template-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-start: 0.625rem;
+}
 
 .session-options {
   margin-block-start: 1.25rem;

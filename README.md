@@ -16,7 +16,9 @@ To update, replace the files in the same folder and click **Reload** on the NFX 
 
 Open **NFX Sign-In** and enter your email and current password. You can also paste two cells from one spreadsheet row into either field, with the email first and password second.
 
-**Only login** is on by default. Click **Start fresh sign-in** to open Netflix in a new tab. Complete any verification Netflix requests there. The extension stops at the Account page.
+Click **Copy template** to copy the rules, entered email and password, renewal date and blank profile directly to the clipboard without signing in. The purchase date is today on this device. Renewal is one calendar month later (capped at month end), minus one day. The clipboard contains the password in plain text.
+
+**Only login** is on by default. Click **Start fresh sign-in** to open Netflix in a new tab. Complete any verification Netflix requests there. Once the Account page opens, the progress window closes automatically and the Netflix tab stays open.
 
 With **Clear Netflix cookies** enabled, the extension uses the Netflix cookie-clearing page and Bangladesh landing page. With it disabled, the extension uses the Netflix sign-out flow.
 

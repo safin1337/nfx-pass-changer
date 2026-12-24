@@ -54,6 +54,41 @@ const descriptions = {
 let currentRun;
 let starting = false;
 
+function buildTemplate(address, currentPassword, today = new Date()) {
+  // Clamp to the last day of a shorter month before subtracting one day.
+  const nextMonthEnd = new Date(today.getFullYear(), today.getMonth() + 2, 0);
+  nextMonthEnd.setDate(Math.min(today.getDate(), nextMonthEnd.getDate()) - 1);
+  const renewal = nextMonthEnd.toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric',
+  });
+
+  return `🔰Please Read The Rules🔰
+
+1. If you are asked for code after entering the email while logging in, please click on *Get Help*, then click *Use Password Instead*.
+2. Just sign in and enjoy Netflix. Do NOT edit billing settings
+3. If the password is incorrect, try to sign in with Mobile Data. If it doesn't work, then contact me immediately
+4. DO NOT SHARE PASSWORD!! DO NOT USE VPN!!
+5. DO NOT MESS UP with other profiles. JUST Sign in, then click on your profile and stream peacefully.
+6. To lock your profile, click on Manage Profiles > Click on your profile > Profile Lock > Create a Profile Lock > Enter Account Password, then set a PIN for your desired profile. Done!
+
+Email: ${address}
+Password: ${currentPassword}
+Next renewal: ${renewal}
+Profile:
+
+⚠️Breaking Rules will cause Subscription Cancellation, so READ it again if you've skipped⚠️`;
+}
+
+document.querySelector('#copy-template').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  try {
+    await navigator.clipboard.writeText(buildTemplate(email.value, password.value));
+    pasteHint.textContent = 'Template copied.';
+  } catch {
+    pasteHint.textContent = 'Could not copy. Try again.';
+  }
+});
+
 function readCredentialPaste(text) {
   const lines = text.split(/\r\n|\n|\r/).filter((line) => line.trim());
   const hasTabs = text.includes('\t');

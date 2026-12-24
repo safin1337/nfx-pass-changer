@@ -4,6 +4,16 @@ Record each completed change under **Unreleased**. When a release is requested, 
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-24
+
+### Added
+
+- Copy a rules template with the entered credentials, automatic renewal date and blank profile without starting sign-in.
+
+### Changed
+
+- **Only login** now closes the progress window when the Netflix Account page opens, leaving the tab open.
+
 ## 0.3.2 - 2026-12-16
 
 ### Added

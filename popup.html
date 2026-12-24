@@ -20,7 +20,10 @@
         <input id="email" type="email" required autocomplete="off" spellcheck="false" aria-describedby="paste-hint">
         <label for="password">Current password</label>
         <input id="password" type="password" required autocomplete="off" aria-describedby="paste-hint">
-        <p id="paste-hint" role="status">You can paste both spreadsheet cells into either field.</p>
+        <div class="template-actions">
+          <p id="paste-hint" role="status">Paste both spreadsheet cells into either field.</p>
+          <button id="copy-template" type="button">Copy template</button>
+        </div>
         <div class="session-options">
           <label class="session-option" for="clear-cookies">
             <span>

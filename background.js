@@ -72,6 +72,7 @@ async function finish(run, phase) {
     done: true,
   }, result);
   await chrome.alarms.clear(run.id);
+  if (phase === 'logged-in') await chrome.windows.remove(run.windowId).catch(() => {});
   if (result) await chrome.windows.update(run.windowId, { focused: true }).catch(() => {});
 }
 
